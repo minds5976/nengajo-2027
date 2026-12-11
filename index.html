@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027年 我が家の手取り・制度チェック</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* ミントの地に、コーラルは「押す・注目」だけ。丸ゴシックと、未年にちなんだひつじが主役。単一カラム。 */
+  --paper:#F4FAF6;
+  --card:#FFFFFF;
+  --ink:#2A3B36;
+  --ink-2:#566A63;
+  --line:#D9E8DF;
+  --soft:#E7F3EB;
+  --pick:#26795A;
+  --pick-ink:#FFFFFF;
+  --pop:#D6455D;
+  --pop-ink:#FFFFFF;
+  --pop-soft:#FFE9ED;
+  --pop-text:#B8283F;
+  --sun:#FFC94D;
+  --shadow:0 6px 18px rgba(40,80,60,.08);
+  --f-body:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#14201C;--card:#1D2B26;--ink:#EAF3EE;--ink-2:#A9BDB4;--line:#2E4139;--soft:#24362F;
+    --pick:#5CC9A0;--pick-ink:#08170F;--pop:#FF8497;--pop-ink:#2A0A10;--pop-soft:#3B2228;--pop-text:#FF9BAA;--sun:#E9B73F;
+    --shadow:0 6px 18px rgba(0,0,0,.3);color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#14201C;--card:#1D2B26;--ink:#EAF3EE;--ink-2:#A9BDB4;--line:#2E4139;--soft:#24362F;
+  --pick:#5CC9A0;--pick-ink:#08170F;--pop:#FF8497;--pop-ink:#2A0A10;--pop-soft:#3B2228;--pop-text:#FF9BAA;--sun:#E9B73F;
+  --shadow:0 6px 18px rgba(0,0,0,.3);color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.85;font-weight:500;-webkit-text-size-adjust:100%}
+.wrap{max-width:560px;margin:0 auto;padding:18px 16px 72px}
+h1,h2,h3{font-weight:900;line-height:1.5;margin:0;text-wrap:balance}
+p{margin:0}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+button{font:inherit;color:inherit}
+
+.top{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--pop);flex:none}
+.brand{font-size:13px;color:var(--ink-2);font-weight:700}
+.brand b{color:var(--ink);font-size:14px;font-weight:900}
+
+.hero{display:grid;grid-template-columns:1fr minmax(124px,40%);gap:6px;align-items:center;margin:6px 0 12px}
+.kicker{display:inline-block;background:var(--pop-soft);color:var(--pop-text);font-weight:900;font-size:13px;padding:1px 12px;border-radius:999px;margin-bottom:8px}
+.title{font-size:clamp(25px,7vw,32px)}
+.title .y{color:var(--pop);font-size:1.55em;letter-spacing:.01em;font-variant-numeric:tabular-nums;display:inline-block;line-height:1.1}
+.art{width:100%;height:auto;display:block}
+.lede{color:var(--ink-2);margin:0 0 16px}
+.facts{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:8px;font-size:15px}
+.facts li{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:14px;padding:8px 14px;box-shadow:var(--shadow)}
+.facts li::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--soft);border:5px solid var(--pick);flex:none}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:58px;padding:12px 24px;border-radius:16px;border:2px solid var(--pop);background:var(--pop);color:var(--pop-ink);font-weight:900;font-size:17px;cursor:pointer;text-decoration:none;text-align:center;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.btn:hover{filter:brightness(1.05)}
+.btn.block{display:flex;width:100%}
+.btn.ghost{background:var(--card);color:var(--ink);border-color:var(--line);box-shadow:none}
+.btn.ghost:hover{border-color:var(--ink-2)}
+.btn.green{background:var(--pick);border-color:var(--pick);color:var(--pick-ink)}
+
+.prog{display:flex;align-items:center;gap:12px;margin-bottom:20px;font-size:14px;font-weight:700;color:var(--ink-2)}
+.prog .track{flex:1;height:10px;background:var(--line);border-radius:999px;overflow:hidden}
+.prog .fill{height:100%;background:var(--pop);border-radius:999px}
+.q h2{font-size:clamp(21px,5.8vw,25px);margin-bottom:8px}
+.q .sub{color:var(--ink-2);font-size:15px;margin-bottom:6px}
+.opts{display:grid;gap:12px;margin:18px 0 20px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:12px 18px;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;cursor:pointer;font-weight:700;box-shadow:var(--shadow)}
+.opt::before{content:"";width:22px;height:22px;border-radius:50%;border:2px solid var(--ink-2);flex:none}
+.opt:hover{border-color:var(--pick)}
+.opt[aria-pressed="true"]{background:var(--pick);border-color:var(--pick);color:var(--pick-ink)}
+.opt[aria-pressed="true"]::before{border-color:var(--pick-ink);background:radial-gradient(circle,var(--pick-ink) 0 4px,transparent 5px)}
+.back{background:none;border:0;color:var(--ink-2);text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:8px 0;min-height:48px;font-weight:700}
+
+.res-head h2{font-size:clamp(23px,6.4vw,28px);margin-bottom:12px}
+.res-head .big{color:var(--pop);font-size:1.5em;line-height:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+.chip{font-size:13px;font-weight:700;padding:3px 12px;border-radius:999px;background:var(--soft);color:var(--ink-2)}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 18px;margin-bottom:16px;box-shadow:var(--shadow)}
+.card h3{font-size:19px;margin:10px 0 10px}
+.tag{display:inline-block;font-size:13px;font-weight:900;padding:1px 12px;border-radius:999px;background:var(--pop-soft);color:var(--pop-text)}
+.tag.low{background:var(--soft);color:var(--ink-2)}
+.card .lead{margin-bottom:12px}
+.yours{background:var(--soft);border-left:6px solid var(--sun);padding:14px 16px;margin:14px 0;border-radius:4px 16px 16px 4px;display:grid;gap:8px;font-size:16px}
+.yours b{font-weight:900}
+.note{font-size:14px;color:var(--ink-2);margin-top:10px}
+.bars{display:grid;gap:10px;margin:14px 0}
+.bar{display:grid;grid-template-columns:92px 1fr 84px;gap:10px;align-items:center;font-size:13px;font-weight:700}
+.bar .t{height:20px;background:var(--line);border-radius:999px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--ink-2);border-radius:999px}
+.bar.next .t i{background:var(--pop)}
+.bar .v{font-variant-numeric:tabular-nums;text-align:right;font-weight:900;font-size:14px}
+
+details.low{margin:6px 0 18px}
+details.low summary{cursor:pointer;color:var(--ink-2);font-size:15px;font-weight:700;padding:10px 0;min-height:48px}
+
+.sec-title{font-size:21px;margin:32px 0 14px}
+.todo{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:t}
+.todo li{counter-increment:t;display:grid;grid-template-columns:40px 1fr;gap:12px;background:var(--card);border-radius:20px;padding:16px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.todo li::before{content:counter(t);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--pop);color:var(--pop-ink);font-weight:900;font-size:18px}
+.todo b{display:block;margin-bottom:2px;font-weight:900}
+.todo span{font-size:15px;color:var(--ink-2)}
+
+.next{display:grid;gap:14px}
+.next .card{margin:0}
+.next h3{font-size:18px;margin:0 0 6px}
+.next p{font-size:15px;color:var(--ink-2);margin-bottom:12px}
+.next .tel{font-size:20px;font-weight:900;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:var(--ink)}
+textarea.copybox{width:100%;min-height:140px;margin-top:10px;padding:12px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-size:14px}
+.restart{margin-top:22px;text-align:center}
+
+footer{margin-top:36px;padding-top:16px;border-top:2px dotted var(--line);font-size:12px;line-height:1.7;color:var(--ink-2);display:grid;gap:8px}
+@media (prefers-reduced-motion: no-preference){
+  .fill{transition:width .3s ease}
+  .view{animation:in .3s ease both}
+  @keyframes in{from{transform:translateY(8px)}to{transform:none}}
+  .art .bob{animation:bob 3.2s ease-in-out infinite;transform-origin:center}
+  @keyframes bob{50%{transform:translateY(-4px)}}
+}
+@media (max-width:380px){.bar{grid-template-columns:74px 1fr 74px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="brand"><b>マインズプランニング</b>　栃木県足利市</div>
+  </div>
+  <main id="app"><noscript>このページの表示にはJavaScriptが必要です。</noscript></main>
+  <footer>
+    <p>2026年12月時点の公開情報(厚生労働省・財務省・国税庁の案内など)をもとにした一般的な情報です。制度は今後変わる可能性があり、金額や効果はご家庭の状況で異なります。特定の金融商品や保険の勧誘を目的としたものではありません。個別の税務判断は税理士にご相談ください。</p>
+    <p>入力した内容はこのページの中で計算するだけで、送信も保存もしません。</p>
+    <p>有限会社マインズプランニング / 栃木県足利市堀込町3005番地</p>
+  </footer>
+</div>
+
+<script>
+var Logic = (function(){
+  var CONFIG = {
+    lineUrl: "",
+    phone: "0284-72-6806",
+    coconalaUrl: "https://coconala.com/services/4488338",
+    siteUrl: "https://minds-planning.com"
+  };
+
+  var WORK = {employee:"会社員・公務員", exec:"会社の経営者・役員", self:"個人事業主・フリーランス", dependent:"専業主婦(夫)・扶養内のパート"};
+  var PENSION = {none:"企業年金なし", has:"企業年金あり", unknown:"企業年金は不明"};
+  var AGE = {a20:"20代以下", a30:"30代", a40:"40代", a50:"50〜59歳", a60:"60〜69歳"};
+  var INC = {i1:"〜300万円", i2:"300〜500万円", i3:"500〜700万円", i4:"700〜1,000万円", i5:"1,000万円超"};
+  var STATUS = {ideco:"iDeCo利用中", nisa:"NISAのみ", none:"iDeCo・NISAは未利用"};
+
+  var RATE = {i1:[0.10,0.15], i2:[0.15,0.15], i3:[0.15,0.20], i4:[0.20,0.30], i5:[0.30,0.40]};
+
+  function earns(a){ return a.work !== "dependent"; }
+  function hasCompany(a){ return a.work === "employee" || a.work === "exec"; }
+
+  var STEPS = [
+    {id:"work", title:"あなたの働き方はどれですか?", sub:"iDeCoの上限は、働き方によって変わります。",
+      opts:[["employee","会社員・公務員"],["exec","会社の経営者・役員"],["self","個人事業主・フリーランス"],["dependent","専業主婦(夫)・扶養内のパート"]]},
+    {id:"pension", when:hasCompany, title:"勤務先に企業年金はありますか?", sub:"企業型DC(確定拠出年金)や確定給付年金など、会社が掛金を出す年金です。退職金制度とは別のものです。",
+      opts:[["none","ない"],["has","ある"],["unknown","わからない"]]},
+    {id:"age", title:"年齢はどの層ですか?", sub:"60代の方は、加入できる年齢の変更も関係します。",
+      opts:[["a20","20代以下"],["a30","30代"],["a40","40代"],["a50","50〜59歳"],["a60","60〜69歳"]]},
+    {id:"income", when:earns, title:"あなたの年収はどのくらいですか?", sub:"額面(税金などを引く前)で選んでください。個人事業主の方は、売上から経費を引いた所得で選んでください。",
+      opts:[["i1","〜300万円"],["i2","300〜500万円"],["i3","500〜700万円"],["i4","700〜1,000万円"],["i5","1,000万円超"]]},
+    {id:"child", title:"0〜17歳のお子さんはいますか?", sub:"新しく始まる「こどもNISA」の対象かどうかを確認します。",
+      opts:[["yes","いる"],["no","いない"]]},
+    {id:"status", title:"iDeCoやNISAは使っていますか?", sub:"今の状況に合わせて、次にやることが変わります。",
+      opts:[["ideco","iDeCoを使っている(NISAとの併用も含む)"],["nisa","NISAだけ使っている"],["none","どちらもまだ"]]}
+  ];
+
+  function visible(a){ return STEPS.filter(function(s){ return !s.when || s.when(a); }); }
+
+  function clean(a){
+    if (!hasCompany(a)) delete a.pension;
+    if (!earns(a)) delete a.income;
+    return a;
+  }
+
+  function man(x){ return String(Math.round(x*10)/10).replace(/\.0$/,""); }
+
+  function saving(monthlyMan, inc){
+    var r = RATE[inc]; if(!r) return "";
+    var lo = monthlyMan*12*r[0], hi = monthlyMan*12*r[1];
+    return Math.abs(hi-lo) < 0.05 ? "約" + man(lo) + "万円" : "約" + man(lo) + "〜" + man(hi) + "万円";
+  }
+
+  function ideco(a){
+    var now, next, lead, yours = [], notes = [], rel = true, tag = "あなたに関係あり";
+    if (hasCompany(a)) {
+      if (a.pension === "none") {
+        now = 2.3; next = 6.2;
+        lead = "2026年12月の改正で、2027年1月の掛金引落分から、企業年金のない会社員・役員の上限が月2.3万円から月6.2万円に上がります。";
+        yours.push("<b>あなたの新しい上限:月6.2万円(年74.4万円)</b>");
+      } else {
+        now = 2.0; next = 6.2;
+        lead = "2026年12月の改正で、2027年1月の掛金引落分から、企業年金のある会社員・役員も、iDeCoの掛金にあった月2万円の上限がなくなります。";
+        yours.push("<b>あなたの上限:最大月6.2万円から、勤務先の制度の掛金を差し引いた額</b>");
+        yours.push("実際の上限は勤務先の制度によって決まります。人事・総務か、加入先の金融機関で確認してください。" + (a.pension === "unknown" ? "(企業年金の有無も合わせて確認を)" : ""));
+      }
+    } else if (a.work === "self") {
+      now = 6.8; next = 7.5;
+      lead = "2026年12月の改正で、2027年1月の掛金引落分から、自営業・フリーランスの上限が月6.8万円から月7.5万円に上がります。";
+      yours.push("<b>あなたの新しい上限:月7.5万円(国民年金基金などと合わせた額)</b>");
+    } else {
+      now = 2.3; next = 2.3; rel = false; tag = "変更なし";
+      lead = "専業主婦(夫)・扶養内でお勤めの方の上限は、月2.3万円のまま変わりません。";
+      yours.push("<b>あなたの上限:月2.3万円(変更なし)</b>");
+      yours.push("ご自身に所得がない場合は、掛金の所得控除による節税効果は小さくなります。ご家庭で、誰がどの制度を使うかを一緒に考えるのがおすすめです。");
+    }
+    if (a.age === "a60") {
+      yours.push("60〜69歳の方は、加入できる年齢が70歳未満までに広がります。ただし、国民年金の被保険者だった方など一定の要件があります。");
+    }
+    if (earns(a)) {
+      yours.push("掛金は全額が所得控除になります。目安として、月1万円なら年の節税額は" + saving(1, a.income) + "、月3万円なら" + saving(3, a.income) + "です(税率は所得税と住民税の合計の目安)。");
+    }
+    if (a.status === "ideco") yours.push("すでに使っている方は、掛金を増やすときは加入先の金融機関で手続きします。時期によっては1月の引落分に間に合わず、2月以降の反映になることがあります。");
+    if (a.status === "nisa") yours.push("NISAを使っている方は、「いつでも引き出せるお金」と「60歳まで使わないお金」を分けて、iDeCoとの役割分担を考えます。");
+    if (a.status === "none" && rel) yours.push("まだの方は、制度選びより先に「毎月いくらなら無理なく積み立てられるか」を決めるのがおすすめです。");
+    notes.push("iDeCoは原則60歳まで引き出せません。運用商品によっては元本を下回ることがあり、手数料は金融機関ごとに違います。");
+    return {id:"ideco", rel:rel, tag:tag, title:"iDeCoの掛金上限が大きく上がる", lead:lead,
+      bars:{now:now, next:next, max:7.5, nowLabel:"現在", nextLabel:"2027年1月〜", approx: hasCompany(a) && a.pension !== "none"},
+      yours:yours, notes:notes};
+  }
+
+  function bouei(a){
+    var yours = [], rel = true;
+    if (earns(a)) {
+      yours.push("<b>この改正だけで、2027年の手取りが急に減るわけではありません。</b>");
+      yours.push("たとえば所得税額が10万円なら、防衛特別所得税1,000円+復興特別所得税1,100円で合計2,100円。これまでの復興特別所得税2,100円と同額です。");
+      if (a.work === "exec") yours.push("役員報酬の源泉徴収や会社の経理の処理が変わるため、顧問税理士や経理担当に確認しておくと安心です。");
+      if (a.work === "self") yours.push("2027年分の確定申告から計算が変わります。申告ソフトや税理士の案内で確認しておきましょう。");
+    } else {
+      yours.push("ご主人など、家計を支えている方の所得税に関係します。ご自身(扶養内)への影響は小さめです。この結果を共有して、一緒に確認しましょう。");
+    }
+    return {id:"bouei", rel:rel, tag: earns(a) ? "あなたに関係あり" : "ご家族に関係",
+      title:"所得税に「防衛特別所得税」が加わる",
+      lead:"2027年1月1日以後の所得から、所得税額に1%が上乗せされます。同時に復興特別所得税が2.1%から1.1%に下がるため、上乗せ率の合計は従来と同じ2.1%です。",
+      yours:yours,
+      notes:["「年収の1%」ではなく「所得税額の1%」です。復興特別所得税は課税期間が2037年から2047年までに10年延び、防衛特別所得税は「当分の間」とされていて終了年が決まっていません。長い目では負担が続く仕組みです。"]};
+  }
+
+  function kiso(a){
+    var yours = [], rel = !earns(a) || a.income !== "i5";
+    if (!earns(a)) {
+      yours.push("ご主人など家計を支える方の年収によって、影響が変わります。年収が665万円ごろ以下なら、特例の対象になりやすい目安です。結果を共有して、一緒に確認しましょう。");
+    } else {
+      if (a.income === "i1" || a.income === "i2") yours.push("<b>特例の上乗せが使える年収帯です。</b>");
+      else if (a.income === "i3") yours.push("<b>年収665万円ごろまでが特例の対象です。</b>それを超えると、上乗せは小さくなります。");
+      else if (a.income === "i4") yours.push("<b>上乗せは小さくなる、または対象外になる場合があります。</b>");
+      else yours.push("年収が高い方は、特例の上乗せの対象外になる場合が多いです。");
+      if (a.work === "self") yours.push("個人事業主の方は、給与収入ではなく合計所得金額で判定されます。");
+      if (rel) yours.push("2028年以降は期限つきの上乗せ分が使えなくなります。2027年のうちに、手取りの見込みを確認しておくと安心です。");
+    }
+    return {id:"kiso", rel:rel, tag: !earns(a) ? "ご家族に関係" : rel ? "あなたに関係あり" : "影響は小さい",
+      title:"基礎控除の特例の一部は、2027年分までの期限つき",
+      lead:"2026年から、基礎控除などは物価に連動して引き上げる仕組みになり、さらに特例の上乗せが加わりました。このうち特例の一部は2026年分・2027年分の2年間限定で、2028年以降は受けられなくなります。",
+      yours:yours,
+      notes:["ここでの金額や対象は大まかな目安です。実際の控除額は、年末調整や確定申告で確定します。"]};
+  }
+
+  function kodomo(a){
+    var rel = a.child === "yes", yours = [];
+    if (rel) {
+      yours.push("<b>お子さんがいるご家庭が対象です。</b>");
+      yours.push("0〜17歳が対象で、年間の投資枠は60万円、非課税で持てる上限は600万円。18歳になると通常のつみたて投資枠に自動的に移ります。");
+      yours.push("教育費は、必要になる時期から逆算して、貯蓄・保険・NISAを組み合わせて考えます。");
+    } else {
+      yours.push("0〜17歳のお子さんがいない場合は、直接は関係しません。");
+    }
+    return {id:"kodomo", rel:rel, tag: rel ? "あなたに関係あり" : "影響は小さい",
+      title:"0〜17歳が使える「こどもNISA」が始まる",
+      lead:"子どもの将来の資金づくりに使える新しい非課税の仕組みです。すでに申込受付を始めている金融機関もあります。",
+      yours:yours,
+      notes:["取扱い開始の時期、口座の開き方、引き出しの条件などは、金融機関や制度の詳細で異なります。必ず最新の案内を確認してください。"]};
+  }
+
+  function todo(a){
+    var t = [], s;
+    if (a.status === "ideco") s = ["iDeCoの掛金を見直す", "新しい上限は" + (hasCompany(a) && a.pension !== "none" ? "最大月6.2万円まで(勤務先の制度による)" : a.work === "self" ? "月7.5万円" : a.work === "dependent" ? "月2.3万円(変更なし)" : "月6.2万円") + "。上限いっぱいを目指す必要はなく、家計の余力と「60歳まで使わない」前提で決めます。"];
+    else if (a.status === "nisa") s = ["iDeCoとNISAの役割を整理する", "引き出せるお金(NISA)と、老後まで使わないお金(iDeCo)を分けて、毎月の配分を考えます。"];
+    else s = ["毎月いくらなら無理なく回せるか、先に確認する", "制度を選ぶ前に、収入から固定費と生活費を引いた「余力」を出します。ここが決まれば、iDeCoもNISAも選びやすくなります。"];
+    t.push(s);
+
+    if (a.work === "employee") t.push(["12月の年末調整・源泉徴収票で手取りを確認する", "2027年は防衛特別所得税が加わり、控除の特例も変わる年です。年末に受け取る源泉徴収票をもとに、2027年の毎月のお金を組み直します。"]);
+    else if (a.work === "exec") t.push(["役員報酬・iDeCo・事業の保障を、会社と個人でまとめて見直す", "源泉徴収や経理処理の変更もあるため、顧問税理士にも確認します。"]);
+    else if (a.work === "self") t.push(["確定申告に向けて、所得と掛金の上限を確認する", "国民年金基金などの掛金と合わせた上限になります。2027年分から計算が変わる点も確認します。"]);
+    else t.push(["世帯の収入と控除の状況を確認する", "ご家庭の稼ぎ手の年収と、扶養の範囲を確認し、誰がどの制度を使うかを話し合います。"]);
+
+    t.push(["保険の満期・更新月を一覧にする" + (a.child === "yes" ? "。教育費が必要になる時期も書き出す" : ""), "自動車・火災・生命保険の更新月と、いまの保障・保険料を一枚にまとめます。" + (a.child === "yes" ? "お子さんの進学の時期を並べると、お金が必要になる年が見えてきます。" : "更新のタイミングは、保障を点検する良い機会です。")]);
+    return t;
+  }
+
+  function compute(a){
+    a = clean(a);
+    var chips = [WORK[a.work]];
+    if (hasCompany(a) && a.pension) chips.push(PENSION[a.pension]);
+    chips.push(AGE[a.age]);
+    if (earns(a) && a.income) chips.push("年収" + INC[a.income]);
+    chips.push(a.child === "yes" ? "お子さんあり" : "お子さんなし");
+    chips.push(STATUS[a.status]);
+    var cards = [ideco(a), bouei(a), kiso(a), kodomo(a)];
+    var relCount = cards.filter(function(c){ return c.rel; }).length;
+    return {chips:chips, cards:cards, relCount:relCount, todo:todo(a)};
+  }
+
+  function toText(a, res){
+    var L = [];
+    L.push("【2027年 我が家の手取り・制度チェック】");
+    L.push(res.chips.join(" / "));
+    L.push("");
+    L.push("関係する変更:" + res.relCount + "件");
+    res.cards.forEach(function(c){
+      L.push("・" + c.title + "(" + c.tag + ")");
+    });
+    L.push("");
+    L.push("やること3つ");
+    res.todo.forEach(function(t, i){ L.push((i+1) + ". " + t[0]); });
+    L.push("");
+    L.push("※一般的な情報です(2026年12月時点)。");
+    return L.join("\n");
+  }
+
+  return {CONFIG:CONFIG, STEPS:STEPS, visible:visible, clean:clean, compute:compute, toText:toText, WORK:WORK};
+})();
+
+if (typeof module !== "undefined") { module.exports = Logic; }
+
+(function(){
+  if (typeof document === "undefined") return;
+  var app = document.getElementById("app");
+  if (!app) return;
+  var CFG = Logic.CONFIG;
+  var view = "intro", cur = "work", a = {};
+
+  function go(v, id){ view = v; if (id) cur = id; render(true); }
+
+  function nextAfter(id){ var v = Logic.visible(a), i = v.findIndex(function(s){ return s.id === id; }); return v[i+1] ? v[i+1].id : null; }
+  function prevBefore(id){ var v = Logic.visible(a), i = v.findIndex(function(s){ return s.id === id; }); return i > 0 ? v[i-1].id : null; }
+
+  function intro(){
+    return '<section class="view">' +
+      '<div class="hero"><div><span class="kicker">子育て中のご家庭へ</span><h1 class="title"><span class="y">2027</span>年、<br>わが家のお金は<br>どう変わる?</h1></div>' +
+      '<svg class="art" viewBox="0 0 170 150" aria-hidden="true" focusable="false"><g class="bob"><ellipse cx="86" cy="134" rx="58" ry="6" fill="#000" opacity=".07"/><g fill="#4A4553"><rect x="52" y="98" width="10" height="28" rx="5"/><rect x="69" y="100" width="10" height="26" rx="5"/><rect x="98" y="100" width="10" height="26" rx="5"/><rect x="115" y="98" width="10" height="28" rx="5"/></g><g fill="#fff" stroke="#CFE0D6" stroke-width="2"><circle cx="56" cy="80" r="22"/><circle cx="80" cy="68" r="27"/><circle cx="108" cy="76" r="24"/><circle cx="82" cy="92" r="26"/><circle cx="58" cy="98" r="15"/><circle cx="110" cy="98" r="15"/></g><ellipse cx="128" cy="62" rx="10" ry="5" fill="#4A4553" transform="rotate(-25 128 62)"/><ellipse cx="146" cy="58" rx="10" ry="5" fill="#4A4553" transform="rotate(20 146 58)"/><ellipse cx="138" cy="78" rx="18" ry="20" fill="#4A4553"/><circle cx="138" cy="56" r="10" fill="#fff" stroke="#CFE0D6" stroke-width="2"/><circle cx="131" cy="76" r="2.8" fill="#fff"/><circle cx="145" cy="76" r="2.8" fill="#fff"/><circle cx="128" cy="85" r="4" fill="#FFB3BF" opacity=".85"/><circle cx="148" cy="85" r="4" fill="#FFB3BF" opacity=".85"/><path d="M134 88q4 4 8 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="30" cy="34" r="17" fill="#FFC94D" stroke="#E8A92A" stroke-width="3"/><text x="30" y="41" text-anchor="middle" font-size="20" font-weight="900" fill="#8A5A00" font-family="sans-serif">¥</text><path d="M150 22l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#FFC94D"/></g></svg></div>' +
+      '<p class="lede">年明けから変わる、iDeCo・税金・NISAのルール。わが家に関係あるものだけを、やさしくお伝えします。</p>' +
+      '<ul class="facts"><li>6問、約3分で終わります</li><li>登録は不要。入力した内容は送信・保存されません</li><li>最後に「まずやること3つ」をお渡しします</li></ul>' +
+      '<button class="btn block" data-act="start">チェックを始める</button></section>';
+  }
+
+  function question(){
+    var s = Logic.STEPS.filter(function(x){ return x.id === cur; })[0];
+    var v = Logic.visible(a), n = v.findIndex(function(x){ return x.id === cur; }) + 1, total = v.length;
+    var opts = s.opts.map(function(o){
+      return '<button class="opt" data-act="pick" data-v="' + o[0] + '" aria-pressed="' + (a[s.id] === o[0]) + '"><span>' + o[1] + '</span></button>';
+    }).join("");
+    return '<section class="view q">' +
+      '<div class="prog"><span>' + n + ' / ' + total + '</span><div class="track"><div class="fill" style="width:' + Math.round(n/total*100) + '%"></div></div></div>' +
+      '<h2 tabindex="-1" data-focus>' + s.title + '</h2><p class="sub">' + s.sub + '</p>' +
+      '<div class="opts" role="group" aria-label="' + s.title + '">' + opts + '</div>' +
+      '<button class="back" data-act="back">戻る</button></section>';
+  }
+
+  function barRow(label, val, max, cls, approx){
+    return '<div class="bar ' + cls + '"><span>' + label + '</span><div class="t"><i style="width:' + Math.round(val/max*100) + '%"></i></div><span class="v">' + (approx && cls === "next" ? "最大 " : "") + val.toFixed(1) + '万円</span></div>';
+  }
+
+  function cardHtml(c){
+    var bars = "";
+    if (c.bars) {
+      bars = '<div class="bars" role="img" aria-label="iDeCoの月額上限 現在' + c.bars.now + '万円、2027年1月から' + c.bars.next + '万円">' +
+        barRow(c.bars.nowLabel, c.bars.now, c.bars.max, "now", false) +
+        barRow(c.bars.nextLabel, c.bars.next, c.bars.max, "next", c.bars.approx) + '</div>';
+    }
+    return '<article class="card"><span class="tag' + (c.rel ? "" : " low") + '">' + c.tag + '</span><h3>' + c.title + '</h3>' +
+      '<p class="lead">' + c.lead + '</p>' + bars +
+      '<div class="yours">' + c.yours.map(function(y){ return '<p>' + y + '</p>'; }).join("") + '</div>' +
+      c.notes.map(function(n){ return '<p class="note">' + n + '</p>'; }).join("") + '</article>';
+  }
+
+  function result(){
+    var res = Logic.compute(a);
+    var rel = res.cards.filter(function(c){ return c.rel; }).map(cardHtml).join("");
+    var low = res.cards.filter(function(c){ return !c.rel; });
+    var lowHtml = low.length ? '<details class="low"><summary>今回は影響が小さい項目(' + low.length + '件)</summary>' + low.map(cardHtml).join("") + '</details>' : "";
+    var todo = res.todo.map(function(t){ return '<li><div><b>' + t[0] + '</b><span>' + t[1] + '</span></div></li>'; }).join("");
+    var line = CFG.lineUrl ? '<a class="btn block indigo" href="' + CFG.lineUrl + '" target="_blank" rel="noopener">LINEで相談する</a>' : "";
+    return '<section class="view">' +
+      '<div class="res-head"><h2 tabindex="-1" data-focus>わが家に関係する変更は <span class="big">' + res.relCount + '</span> 件です</h2>' +
+      '<div class="chips">' + res.chips.map(function(c){ return '<span class="chip">' + c + '</span>'; }).join("") + '</div></div>' +
+      rel + lowHtml +
+      '<p class="note">食料品の消費税率の引き下げや、働く世代への支援金など、2027年度以降の負担軽減策も議論されています。内容は未確定のため、決まり次第あらためて確認が必要です。</p>' +
+      '<h2 class="sec-title">まずやること3つ</h2><ol class="todo">' + todo + '</ol>' +
+      '<h2 class="sec-title">この結果を、次の一歩につなげる</h2>' +
+      '<div class="next">' +
+        '<div class="card"><h3>ご主人・ご家族と、結果を共有する</h3><p>要点をテキストにします。LINEやメールに貼って送れます。</p>' +
+          '<button class="btn block ghost" data-act="copy">共有用にコピーする</button><textarea class="copybox" id="copybox" readonly hidden aria-label="コピー用の結果"></textarea></div>' +
+        '<div class="card"><h3>わが家の場合を、個別に確認する</h3><p>iDeCoの掛金の目安、保険の更新時期、教育費が必要な時期などを、ご家庭の数字で一緒に整理します。</p>' +
+          line + '<p style="margin:12px 0 0">お電話:<span class="tel">' + CFG.phone + '</span><br><span style="font-size:13px">有限会社マインズプランニング(足利市)</span></p></div>' +
+        '<div class="card"><h3>まず自分のペースで整理したい方へ</h3><p>収入・支出・貯蓄を入力して家計を診断し、AIに相談しながら整理できる「家計診断+AI相談」(1,000円・税抜)をココナラで提供しています。</p>' +
+          '<a class="btn block ghost" href="' + CFG.coconalaUrl + '" target="_blank" rel="noopener">サービスの詳細を見る</a></div>' +
+      '</div>' +
+      '<div class="restart"><button class="back" data-act="restart">最初からやり直す</button></div></section>';
+  }
+
+  function render(focus){
+    app.innerHTML = view === "intro" ? intro() : view === "q" ? question() : result();
+    if (focus) {
+      window.scrollTo(0, 0);
+      var f = app.querySelector("[data-focus]");
+      if (f) { try { f.focus({preventScroll:true}); } catch(e){} }
+    }
+  }
+
+  app.addEventListener("click", function(e){
+    var t = e.target.closest("[data-act]");
+    if (!t) return;
+    var act = t.getAttribute("data-act");
+    if (act === "start") { a = {}; go("q", "work"); }
+    else if (act === "pick") {
+      a[cur] = t.getAttribute("data-v"); Logic.clean(a);
+      var nx = nextAfter(cur);
+      if (nx) go("q", nx); else go("r");
+    }
+    else if (act === "back") { var p = prevBefore(cur); if (p) go("q", p); else go("intro"); }
+    else if (act === "restart") { a = {}; go("intro"); }
+    else if (act === "copy") {
+      var text = Logic.toText(a, Logic.compute(a));
+      var box = document.getElementById("copybox");
+      var done = function(ok){
+        if (ok) { t.textContent = "コピーしました"; }
+        else { box.hidden = false; box.value = text; box.focus(); box.select(); t.textContent = "下の文章をコピーしてください"; }
+      };
+      try { navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(false); }); }
+      catch (err) { done(false); }
+    }
+  });
+
+  render(false);
+})();
+</script>
+</body>
+</html>
